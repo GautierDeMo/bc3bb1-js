@@ -132,7 +132,7 @@ body {
 
 /* Conteneur principal */
 .container {
-  max-width: 860px;
+  max-width: 1100px;
   margin: 2.5rem auto;
   padding: 0 1.5rem;
 }
@@ -503,6 +503,30 @@ body {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 1rem;
+}
+
+/* Une cellule de grille refuse par défaut d'être plus étroite que son contenu (min-width: auto) ;
+   la largeur naturelle d'un champ varie selon le navigateur (Safari la dépasse) : on la contraint */
+.vehicle-form .form-group {
+  min-width: 0;
+}
+
+.vehicle-form input,
+.vehicle-form select {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Safari garde l'apparence native du menu déroulant et ignore alors son padding (24 px de haut au lieu de 45) :
+   on retire l'apparence native et on redessine la flèche */
+.vehicle-form select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%239fc7e0' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  cursor: pointer;
 }
 
 .vehicle-form-actions {

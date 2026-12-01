@@ -48,7 +48,7 @@ contenu est dans le texte.
 | C4 | Formulaire de modification simple à utiliser | « Le formulaire de modification sera simple à utiliser » (p. 4) | fait : un seul formulaire pour l'ajout et la modification, pré-rempli, validé à l'usage |
 | C5 | Suppression en peu d'actions | « en quelques clics » (p. 5) | fait : deux clics (« Supprimer » puis « Confirmer ») dans la ligne |
 | C6 | Rester dans la stack existante et suivre son organisation (routes / controllers / middleware, `context` / `pages` / `components`) | Implicite : « ajout de fonctionnalité » (p. 1, 7, 8) | fait : `routes` / `controllers` / `middleware` / `utils` côté API, `api` / `components` côté front |
-| C7 | Suivre le design existant (`frontend/src/styles/style.css`) | Implicite : « son dashboard existant » (p. 1) | fait : variables et classes de `style.css` réutilisées, aspect validé dans le navigateur ; ⚠️ champs du formulaire qui débordent de leur colonne (CSS à corriger) |
+| C7 | Suivre le design existant (`frontend/src/styles/style.css`) | Implicite : « son dashboard existant » (p. 1) | fait : variables et classes de `style.css` réutilisées, aspect validé dans le navigateur ; défauts corrigés et vérifiés avec Playwright dans Chrome et WebKit : champs qui débordaient de leur colonne (Safari), menu déroulant natif (Safari), tableau trop large |
 
 ## Livrables
 
