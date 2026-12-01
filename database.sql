@@ -2,6 +2,10 @@
 -- Base de données pour le projet Garage Auto (Version JavaScript)
 -- ============================================================
 
+-- Encodage de la connexion : sans cette ligne, l'initialisation Docker lit le script en latin1
+-- et les caractères accentués sont encodés deux fois (« Série » devient « SÃ©rie »)
+SET NAMES utf8mb4;
+
 -- Création de la base de données si elle n'existe pas
 CREATE DATABASE IF NOT EXISTS garage_site_js
   CHARACTER SET utf8mb4
