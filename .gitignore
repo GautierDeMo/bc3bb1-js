@@ -25,3 +25,6 @@ pnpm-debug.log*
 Thumbs.db
 .vscode/
 .idea/
+
+# Exports de la présentation (la source est le deck Canva)
+presentation/
