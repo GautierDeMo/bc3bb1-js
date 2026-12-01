@@ -42,8 +42,8 @@ contenu est dans le texte.
 
 | # | Contrainte | Citation du sujet | Statut |
 | --- | --- | --- | --- |
-| C1 | Table `vehicules` conforme au schéma fourni : `id` INT AI PK NOT NULL, `marque` VARCHAR(50) NOT NULL, `modele` VARCHAR(50) NOT NULL, `annee` INT, `client_id` INT FK | Tableau `vehicules` (p. 9) | à faire |
-| C2 | `client_id` est une clé étrangère vers `clients.id`, et peut être vide | « client_id INT(11) FK(clients.id) » (p. 9), « si associé à un client » (p. 2) | à faire |
+| C1 | Table `vehicules` conforme au schéma fourni : `id` INT AI PK NOT NULL, `marque` VARCHAR(50) NOT NULL, `modele` VARCHAR(50) NOT NULL, `annee` INT, `client_id` INT FK | Tableau `vehicules` (p. 9) | fait : `database.sql`, script exécuté sans erreur sur une instance MySQL de test |
+| C2 | `client_id` est une clé étrangère vers `clients.id`, et peut être vide | « client_id INT(11) FK(clients.id) » (p. 9), « si associé à un client » (p. 2) | fait : `database.sql`, clé étrangère vérifiée (client inexistant refusé, `ON DELETE SET NULL` constaté) |
 | C3 | Accès réservé aux utilisateurs connectés, côté API comme côté interface | « son dashboard existant » (p. 1) : le dashboard n'est accessible qu'après connexion | à faire |
 | C4 | Formulaire de modification simple à utiliser | « Le formulaire de modification sera simple à utiliser » (p. 4) | à faire |
 | C5 | Suppression en peu d'actions | « en quelques clics » (p. 5) | à faire |
@@ -60,7 +60,7 @@ contenu est dans le texte.
 | L4 | Explication détaillée de la fonctionnalité de gestion des véhicules (dans la présentation) | `exam-presentation` (+ `exam-modelling` en appui, voir choix) | | à faire |
 | L5 | Tests (dans la présentation) | `exam-test-procedure` | | à faire |
 | L6 | Déploiement expliqué (dans la présentation) | `exam-deployment` | | à faire |
-| L7 | Diagramme de la base de données, format au choix (dans la présentation) | `exam-db-schema` | | à faire |
+| L7 | Diagramme de la base de données, format au choix (dans la présentation) | `exam-db-schema` | `docs/schema-bdd.md` | fait : diagramme conforme au SQL réel (comparé colonne par colonne) ; reste à l'intégrer à la présentation (L3) |
 
 La présentation doit contenir : l'explication détaillée de la nouvelle fonctionnalité, les tests, le déploiement et un
 diagramme de la base de données (p. 8). On y ajoute le lien vers le site déployé et le lien vers le dépôt GitHub, puisque
@@ -73,6 +73,7 @@ ce sont les deux autres livrables.
 | Le schéma p. 9 n'a pas de colonne pour la plaque, alors que les p. 2 et 4 la demandent | Ajouter une colonne `immatriculation` (VARCHAR, NOT NULL, UNIQUE) | Le texte la demande deux fois. C'est l'identifiant métier du véhicule, donc elle doit être unique. |
 | `FK(clients.id)` alors que la table `clients` n'existe pas dans le projet | Créer une table `clients` minimale avec quelques clients de démonstration, sans CRUD des clients | La clé étrangère en a besoin et le formulaire doit proposer des clients. Le sujet ne demande que la gestion des véhicules. Validé. Le CRUD des clients reste une extension, à faire seulement s'il reste du temps. |
 | « ajouter des détails supplémentaires » (p. 4) | Compléter les champs facultatifs du schéma (`annee`, `client_id`), sans ajouter de colonne libre | On reste au plus près du schéma fourni. C'est un exemple (« Par exemple »), pas une liste de champs. Validé. |
+| Colonnes absentes du schéma p. 9 | Ajouter `created_at` / `updated_at` à `vehicules`, et une contrainte `CHECK (annee >= 1886)` ; `client_id` en `ON DELETE SET NULL` | Traçabilité des ajouts et modifications ; défense en profondeur sur l'année ; aucun véhicule perdu si un client est supprimé. Détail dans `docs/schema-bdd.md`. |
 | `INT(11)` dans le schéma | Écrire `INT` | En MySQL 8, la largeur d'affichage des entiers est dépréciée et n'a aucun effet sur la valeur stockée. |
 | Qui gère les véhicules ? | Tout utilisateur connecté (le personnel du garage), sans système de rôles | Le projet n'a pas de rôles et le sujet parle du « garage » comme d'un seul acteur. |
 | « liste complète » (p. 2) | Afficher tous les véhicules, sans pagination | Le texte parle de liste complète. La pagination reste une amélioration possible. |
