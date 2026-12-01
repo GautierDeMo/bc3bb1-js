@@ -1,0 +1,116 @@
+# Exigences — Ajout d'une fonctionnalité de gestion des véhicules pour un garage
+
+Source : `BB3-01.pdf` (9 pages), lu en entier le 2026-12-01. Les images du PDF sont des fonds décoratifs, tout le
+contenu est dans le texte.
+
+## Contexte
+
+- Projet existant : « Garage Automobile », React 18 (Vite) + Node.js / Express 4 + MySQL 8 (`mysql2`), sessions
+  `express-session` + `bcryptjs`, Docker Compose.
+- Lancement local : `npm run docker:up` (front `http://localhost:8082`, API `:5000`, MySQL `:3307`), ou
+  `npm run install:all` puis `npm run dev:backend` et `npm run dev:frontend` (front `:5173`, proxy `/api`).
+- Existant fonctionnel : connexion / déconnexion / `GET /api/me`, page d'accueil après connexion (le « dashboard »).
+  Table `users` uniquement. Pas de routeur côté front : `App.jsx` affiche `Home` ou `Login`.
+- Commit initial : `db68b03` (projet tel que reçu, avec `.env` ajouté au `.gitignore`), base de « ce qu'on a ajouté ».
+- Dépôt : `git@github.com:GautierDeMo/bc3bb1-js.git`.
+- Durée de l'épreuve : 4 h. Le périmètre minimal passe d'abord, les extensions éventuelles ensuite.
+- Fonctionnalité demandée : lister, ajouter, modifier et supprimer des véhicules depuis le dashboard existant.
+
+## Exigences fonctionnelles
+
+| # | Exigence | Citation du sujet | Statut |
+| --- | --- | --- | --- |
+| F1 | Afficher la liste complète de tous les véhicules enregistrés | « une liste complète de tous les véhicules enregistrés » (p. 2) | à faire |
+| F2 | Afficher la plaque d'immatriculation de chaque véhicule | « le numéro d'identification ( plaque d'immatriculation ) » (p. 2) | à faire |
+| F3 | Afficher la marque | « la marque » (p. 2) | à faire |
+| F4 | Afficher le modèle | « le modèle » (p. 2) | à faire |
+| F5 | Afficher l'année | « l'année » (p. 2) | à faire |
+| F6 | Afficher le client, s'il y en a un | « et le client si associé à un client » (p. 2) | à faire |
+| F7 | Ajouter un véhicule via un formulaire qui demande toutes les informations nécessaires | « Un formulaire sera fourni pour saisir toutes les informations nécessaires » (p. 3) | à faire |
+| F8 | Le véhicule ajouté apparaît dans la liste | « Une fois ajouté, le véhicule apparaîtra dans la liste » (p. 3) | à faire |
+| F9 | Modifier un véhicule existant via un formulaire | « apporter des modifications aux informations des véhicules existants » (p. 4) | à faire |
+| F10 | Modifier la plaque d'immatriculation | « mettre à jour la plaque d'immatriculation du véhicule » (p. 4) | à faire |
+| F11 | Compléter les informations d'un véhicule | « ajouter des détails supplémentaires » (p. 4) — voir choix d'interprétation | à faire |
+| F12 | Lier un véhicule à un client (et pouvoir retirer le lien) | « ou le lier à un client » (p. 4) | à faire |
+| F13 | Les modifications apparaissent dans la liste | « les modifications seront reflétées dans la liste des véhicules » (p. 4) | à faire |
+| F14 | Supprimer un véhicule de la base | « supprimer de la base de données un véhicule » (p. 5) | à faire |
+| F15 | Demander une confirmation avant de supprimer | « Une confirmation sera demandée pour éviter les suppressions accidentelles » (p. 5) | à faire |
+| F16 | Le véhicule supprimé disparaît de la liste | « le véhicule ne sera plus visible dans la liste » (p. 5) | à faire |
+| F17 | La fonctionnalité est intégrée au dashboard existant | « ajouter une fonctionnalité de gestion des véhicules à son dashboard existant » (p. 1) | à faire |
+
+## Contraintes
+
+| # | Contrainte | Citation du sujet | Statut |
+| --- | --- | --- | --- |
+| C1 | Table `vehicules` conforme au schéma fourni : `id` INT AI PK NOT NULL, `marque` VARCHAR(50) NOT NULL, `modele` VARCHAR(50) NOT NULL, `annee` INT, `client_id` INT FK | Tableau `vehicules` (p. 9) | à faire |
+| C2 | `client_id` est une clé étrangère vers `clients.id`, et peut être vide | « client_id INT(11) FK(clients.id) » (p. 9), « si associé à un client » (p. 2) | à faire |
+| C3 | Accès réservé aux utilisateurs connectés, côté API comme côté interface | « son dashboard existant » (p. 1) : le dashboard n'est accessible qu'après connexion | à faire |
+| C4 | Formulaire de modification simple à utiliser | « Le formulaire de modification sera simple à utiliser » (p. 4) | à faire |
+| C5 | Suppression en peu d'actions | « en quelques clics » (p. 5) | à faire |
+| C6 | Rester dans la stack existante et suivre son organisation (routes / controllers / middleware, `context` / `pages` / `components`) | Implicite : « ajout de fonctionnalité » (p. 1, 7, 8) | à faire |
+| C7 | Suivre le design existant (`frontend/src/styles/style.css`) | Implicite : « son dashboard existant » (p. 1) | à faire |
+
+## Livrables
+
+| # | Livrable | Skill | Où | Statut |
+| --- | --- | --- | --- | --- |
+| L1 | Site déployé | `exam-deployment` | | à faire |
+| L2 | Code source du projet sur GitHub | — | `git@github.com:GautierDeMo/bc3bb1-js.git` | en cours |
+| L3 | Présentation | `exam-presentation` | | à faire |
+| L4 | Explication détaillée de la fonctionnalité de gestion des véhicules (dans la présentation) | `exam-presentation` (+ `exam-modelling` en appui, voir choix) | | à faire |
+| L5 | Tests (dans la présentation) | `exam-test-procedure` | | à faire |
+| L6 | Déploiement expliqué (dans la présentation) | `exam-deployment` | | à faire |
+| L7 | Diagramme de la base de données, format au choix (dans la présentation) | `exam-db-schema` | | à faire |
+
+La présentation doit contenir : l'explication détaillée de la nouvelle fonctionnalité, les tests, le déploiement et un
+diagramme de la base de données (p. 8). On y ajoute le lien vers le site déployé et le lien vers le dépôt GitHub, puisque
+ce sont les deux autres livrables.
+
+## Choix d'interprétation
+
+| Passage du sujet | Choix retenu | Raison |
+| --- | --- | --- |
+| Le schéma p. 9 n'a pas de colonne pour la plaque, alors que les p. 2 et 4 la demandent | Ajouter une colonne `immatriculation` (VARCHAR, NOT NULL, UNIQUE) | Le texte la demande deux fois. C'est l'identifiant métier du véhicule, donc elle doit être unique. |
+| `FK(clients.id)` alors que la table `clients` n'existe pas dans le projet | Créer une table `clients` minimale avec quelques clients de démonstration, sans CRUD des clients | La clé étrangère en a besoin et le formulaire doit proposer des clients. Le sujet ne demande que la gestion des véhicules. Validé. Le CRUD des clients reste une extension, à faire seulement s'il reste du temps. |
+| « ajouter des détails supplémentaires » (p. 4) | Compléter les champs facultatifs du schéma (`annee`, `client_id`), sans ajouter de colonne libre | On reste au plus près du schéma fourni. C'est un exemple (« Par exemple »), pas une liste de champs. Validé. |
+| `INT(11)` dans le schéma | Écrire `INT` | En MySQL 8, la largeur d'affichage des entiers est dépréciée et n'a aucun effet sur la valeur stockée. |
+| Qui gère les véhicules ? | Tout utilisateur connecté (le personnel du garage), sans système de rôles | Le projet n'a pas de rôles et le sujet parle du « garage » comme d'un seul acteur. |
+| « liste complète » (p. 2) | Afficher tous les véhicules, sans pagination | Le texte parle de liste complète. La pagination reste une amélioration possible. |
+| Modélisation et choix des composants | Pas exigés par ce sujet. Le diagramme de la fonctionnalité (`exam-modelling`) est mis de côté pour l'instant ; il pourra appuyer L4 s'il reste du temps | La p. 8 ne liste que la fonctionnalité, les tests, le déploiement et le diagramme BDD. |
+
+## Oral
+
+20 min de présentation avec support visuel, puis 10 min de questions.
+
+## Failles et défauts hérités
+
+À noter pour l'oral. Ils ne sont pas corrigés, sauf consigne contraire ou besoin direct d'un livrable.
+
+### À traiter pendant le déploiement (bloquants pour L1, via `exam-deployment`)
+
+- `backend/server.js` : pas de `app.set('trust proxy', 1)`. Derrière le proxy HTTPS d'un hébergeur, le cookie
+  `secure` ne sera pas envoyé, donc la connexion échouera en production.
+- `frontend/src/context/AuthContext.jsx` : URL `/api` relatives, qui reposent sur le proxy Vite ou nginx. Si le front
+  et l'API sont déployés séparément, il faudra une réécriture ou une URL d'API configurable.
+
+### À signaler à l'oral uniquement
+
+- `.gitignore` : `.env` n'était pas ignoré dans le projet reçu. Corrigé dans le commit initial `db68b03`, avant le
+  premier push, pour ne pas faire fuiter `backend/.env`.
+- `docker-compose.yml` : mots de passe MySQL (root et utilisateur) et `SESSION_SECRET` écrits en dur, versionnés.
+- `backend/server.js` : secret de session de repli en dur (`process.env.SESSION_SECRET || '…'`). L'API démarre avec un
+  secret connu si la variable manque.
+- `backend/config/db.js` : repli sur l'utilisateur `root` avec un mot de passe vide.
+- `database.sql` + `frontend/src/pages/Login.jsx` : compte `admin` / `admin123` créé par défaut et affiché sur la
+  page de connexion.
+- `backend/controllers/authController.js` : pas de limitation des tentatives sur `/api/login` (force brute possible),
+  et pas de `req.session.regenerate()` après la connexion (fixation de session).
+- `backend/controllers/authController.js` (logout) : efface le cookie `connect.sid` alors que le cookie s'appelle
+  `garage_auto_session`. Le cookie reste dans le navigateur après la déconnexion (la session côté serveur est bien
+  détruite).
+- `backend/server.js` : cookie `sameSite: 'none'` en production sans protection CSRF, et pas d'en-têtes de sécurité
+  (pas de `helmet`).
+- `backend/server.js` : sessions stockées en mémoire (`MemoryStore`, store par défaut). Elles sont perdues à chaque
+  redémarrage et ce store n'est pas prévu pour la production.
+- `frontend/src/pages/Home.jsx` : e-mail de repli `admin@example.com` écrit en dur dans l'affichage.
+- Aucun test dans le projet.
