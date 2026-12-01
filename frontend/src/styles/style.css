@@ -210,13 +210,16 @@ body {
   gap: 0.4rem;
 }
 
-.auth-form label {
+.auth-form label,
+.vehicle-form label {
   font-size: 0.88rem;
   font-weight: 500;
   color: var(--text-muted);
 }
 
-.auth-form input {
+.auth-form input,
+.vehicle-form input,
+.vehicle-form select {
   border: 1px solid var(--border-input);
   background: var(--bg-input);
   color: #eaf6ff;
@@ -228,13 +231,17 @@ body {
   transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
 }
 
-.auth-form input:focus {
+.auth-form input:focus,
+.vehicle-form input:focus,
+.vehicle-form select:focus {
   border-color: var(--border-focus);
   background: #11283d;
   box-shadow: 0 0 0 3px rgba(78, 167, 223, 0.25);
 }
 
-.auth-form input:disabled {
+.auth-form input:disabled,
+.vehicle-form input:disabled,
+.vehicle-form select:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
@@ -428,4 +435,218 @@ body {
   border-radius: var(--radius-sm);
   font-size: 0.8rem;
   color: var(--accent-cyan);
+}
+
+/* ============================================================
+   Gestion des véhicules
+   ============================================================ */
+
+.vehicle-section {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 2.25rem;
+  box-shadow: var(--shadow-lg);
+  margin-bottom: 2rem;
+}
+
+.vehicle-section-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.vehicle-section-header h2 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.vehicle-count {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+/* Message de succès : mêmes formes que .alert, couleurs de succès, sans secousse */
+.alert-success {
+  background: var(--success-bg);
+  color: var(--success-text);
+  border-color: var(--success-border);
+  animation: none;
+}
+
+/* Formulaire d'ajout / modification */
+.vehicle-form {
+  display: grid;
+  gap: 1.1rem;
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 1.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.vehicle-form h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.vehicle-form .alert {
+  margin-bottom: 0;
+}
+
+.vehicle-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.vehicle-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.form-errors {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.25rem;
+}
+
+/* Liste des véhicules */
+.table-wrapper {
+  overflow-x: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.vehicle-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.vehicle-table th {
+  text-align: left;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  background: var(--bg-surface-elevated);
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.vehicle-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: middle;
+}
+
+.vehicle-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.vehicle-table tbody tr:hover {
+  background: rgba(119, 198, 255, 0.05);
+}
+
+.plate {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  color: var(--accent-cyan);
+}
+
+.cell-empty {
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+.row-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+}
+
+.confirm-text {
+  color: var(--alert-text);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.vehicle-empty,
+.vehicle-loading {
+  color: var(--text-secondary);
+  text-align: center;
+  padding: 2rem 0;
+  margin: 0;
+}
+
+.vehicle-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.vehicle-loading .spinner {
+  width: 24px;
+  height: 24px;
+  border-width: 2px;
+}
+
+/* Boutons de suppression : contour rouge, plein pour la confirmation */
+.btn-danger {
+  color: var(--alert-border);
+  background: none;
+  border: 1px solid rgba(237, 106, 90, 0.35);
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: rgba(237, 106, 90, 0.12);
+  border-color: var(--alert-border);
+}
+
+.btn-danger-solid,
+.btn-danger-solid:hover:not(:disabled) {
+  background: var(--alert-border);
+  border-color: var(--alert-border);
+  color: #fff;
+}
+
+.btn-danger:disabled,
+.btn-link:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Texte lu par les lecteurs d'écran mais invisible à l'écran */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }

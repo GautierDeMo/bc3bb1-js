@@ -1,6 +1,7 @@
 import React from 'react';
 import { useAuth } from '../context/AuthContext';
 import Navbar from '../components/Navbar';
+import VehicleManager from '../components/VehicleManager';
 
 export default function Home() {
   const { user } = useAuth();
@@ -43,6 +44,8 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <VehicleManager />
 
         <section className="tech-stack-footer">
           <h3>Architecture Technique du Projet (JavaScript Full-Stack)</h3>

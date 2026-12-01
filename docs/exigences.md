@@ -20,23 +20,23 @@ contenu est dans le texte.
 
 | # | Exigence | Citation du sujet | Statut |
 | --- | --- | --- | --- |
-| F1 | Afficher la liste complète de tous les véhicules enregistrés | « une liste complète de tous les véhicules enregistrés » (p. 2) | à faire |
-| F2 | Afficher la plaque d'immatriculation de chaque véhicule | « le numéro d'identification ( plaque d'immatriculation ) » (p. 2) | à faire |
-| F3 | Afficher la marque | « la marque » (p. 2) | à faire |
-| F4 | Afficher le modèle | « le modèle » (p. 2) | à faire |
-| F5 | Afficher l'année | « l'année » (p. 2) | à faire |
-| F6 | Afficher le client, s'il y en a un | « et le client si associé à un client » (p. 2) | à faire |
-| F7 | Ajouter un véhicule via un formulaire qui demande toutes les informations nécessaires | « Un formulaire sera fourni pour saisir toutes les informations nécessaires » (p. 3) | à faire |
-| F8 | Le véhicule ajouté apparaît dans la liste | « Une fois ajouté, le véhicule apparaîtra dans la liste » (p. 3) | à faire |
-| F9 | Modifier un véhicule existant via un formulaire | « apporter des modifications aux informations des véhicules existants » (p. 4) | à faire |
-| F10 | Modifier la plaque d'immatriculation | « mettre à jour la plaque d'immatriculation du véhicule » (p. 4) | à faire |
-| F11 | Compléter les informations d'un véhicule | « ajouter des détails supplémentaires » (p. 4) — voir choix d'interprétation | à faire |
-| F12 | Lier un véhicule à un client (et pouvoir retirer le lien) | « ou le lier à un client » (p. 4) | à faire |
-| F13 | Les modifications apparaissent dans la liste | « les modifications seront reflétées dans la liste des véhicules » (p. 4) | à faire |
-| F14 | Supprimer un véhicule de la base | « supprimer de la base de données un véhicule » (p. 5) | à faire |
-| F15 | Demander une confirmation avant de supprimer | « Une confirmation sera demandée pour éviter les suppressions accidentelles » (p. 5) | à faire |
-| F16 | Le véhicule supprimé disparaît de la liste | « le véhicule ne sera plus visible dans la liste » (p. 5) | à faire |
-| F17 | La fonctionnalité est intégrée au dashboard existant | « ajouter une fonctionnalité de gestion des véhicules à son dashboard existant » (p. 1) | à faire |
+| F1 | Afficher la liste complète de tous les véhicules enregistrés | « une liste complète de tous les véhicules enregistrés » (p. 2) | fait : testé dans le navigateur (ajout, modification, lien et retrait d'un client, suppression confirmée) et API testée (curl) |
+| F2 | Afficher la plaque d'immatriculation de chaque véhicule | « le numéro d'identification ( plaque d'immatriculation ) » (p. 2) | fait : testé dans le navigateur (ajout, modification, lien et retrait d'un client, suppression confirmée) et API testée (curl) |
+| F3 | Afficher la marque | « la marque » (p. 2) | fait : testé dans le navigateur (ajout, modification, lien et retrait d'un client, suppression confirmée) et API testée (curl) |
+| F4 | Afficher le modèle | « le modèle » (p. 2) | fait : testé dans le navigateur (ajout, modification, lien et retrait d'un client, suppression confirmée) et API testée (curl) |
+| F5 | Afficher l'année | « l'année » (p. 2) | fait : testé dans le navigateur (ajout, modification, lien et retrait d'un client, suppression confirmée) et API testée (curl) |
+| F6 | Afficher le client, s'il y en a un | « et le client si associé à un client » (p. 2) | fait : testé dans le navigateur (ajout, modification, lien et retrait d'un client, suppression confirmée) et API testée (curl) |
+| F7 | Ajouter un véhicule via un formulaire qui demande toutes les informations nécessaires | « Un formulaire sera fourni pour saisir toutes les informations nécessaires » (p. 3) | fait : testé dans le navigateur (ajout, modification, lien et retrait d'un client, suppression confirmée) et API testée (curl) |
+| F8 | Le véhicule ajouté apparaît dans la liste | « Une fois ajouté, le véhicule apparaîtra dans la liste » (p. 3) | fait : testé dans le navigateur (ajout, modification, lien et retrait d'un client, suppression confirmée) et API testée (curl) |
+| F9 | Modifier un véhicule existant via un formulaire | « apporter des modifications aux informations des véhicules existants » (p. 4) | fait : testé dans le navigateur (ajout, modification, lien et retrait d'un client, suppression confirmée) et API testée (curl) |
+| F10 | Modifier la plaque d'immatriculation | « mettre à jour la plaque d'immatriculation du véhicule » (p. 4) | fait : testé dans le navigateur (ajout, modification, lien et retrait d'un client, suppression confirmée) et API testée (curl) |
+| F11 | Compléter les informations d'un véhicule | « ajouter des détails supplémentaires » (p. 4) — voir choix d'interprétation | fait : testé dans le navigateur (ajout, modification, lien et retrait d'un client, suppression confirmée) et API testée (curl) |
+| F12 | Lier un véhicule à un client (et pouvoir retirer le lien) | « ou le lier à un client » (p. 4) | fait : testé dans le navigateur (ajout, modification, lien et retrait d'un client, suppression confirmée) et API testée (curl) |
+| F13 | Les modifications apparaissent dans la liste | « les modifications seront reflétées dans la liste des véhicules » (p. 4) | fait : testé dans le navigateur (ajout, modification, lien et retrait d'un client, suppression confirmée) et API testée (curl) |
+| F14 | Supprimer un véhicule de la base | « supprimer de la base de données un véhicule » (p. 5) | fait : testé dans le navigateur (ajout, modification, lien et retrait d'un client, suppression confirmée) et API testée (curl) |
+| F15 | Demander une confirmation avant de supprimer | « Une confirmation sera demandée pour éviter les suppressions accidentelles » (p. 5) | fait : testé dans le navigateur (ajout, modification, lien et retrait d'un client, suppression confirmée) et API testée (curl) |
+| F16 | Le véhicule supprimé disparaît de la liste | « le véhicule ne sera plus visible dans la liste » (p. 5) | fait : testé dans le navigateur (ajout, modification, lien et retrait d'un client, suppression confirmée) et API testée (curl) |
+| F17 | La fonctionnalité est intégrée au dashboard existant | « ajouter une fonctionnalité de gestion des véhicules à son dashboard existant » (p. 1) | fait : testé dans le navigateur (ajout, modification, lien et retrait d'un client, suppression confirmée) et API testée (curl) |
 
 ## Contraintes
 
@@ -44,11 +44,11 @@ contenu est dans le texte.
 | --- | --- | --- | --- |
 | C1 | Table `vehicules` conforme au schéma fourni : `id` INT AI PK NOT NULL, `marque` VARCHAR(50) NOT NULL, `modele` VARCHAR(50) NOT NULL, `annee` INT, `client_id` INT FK | Tableau `vehicules` (p. 9) | fait : `database.sql`, script exécuté sans erreur sur une instance MySQL de test |
 | C2 | `client_id` est une clé étrangère vers `clients.id`, et peut être vide | « client_id INT(11) FK(clients.id) » (p. 9), « si associé à un client » (p. 2) | fait : `database.sql`, clé étrangère vérifiée (client inexistant refusé, `ON DELETE SET NULL` constaté) |
-| C3 | Accès réservé aux utilisateurs connectés, côté API comme côté interface | « son dashboard existant » (p. 1) : le dashboard n'est accessible qu'après connexion | à faire |
-| C4 | Formulaire de modification simple à utiliser | « Le formulaire de modification sera simple à utiliser » (p. 4) | à faire |
-| C5 | Suppression en peu d'actions | « en quelques clics » (p. 5) | à faire |
-| C6 | Rester dans la stack existante et suivre son organisation (routes / controllers / middleware, `context` / `pages` / `components`) | Implicite : « ajout de fonctionnalité » (p. 1, 7, 8) | à faire |
-| C7 | Suivre le design existant (`frontend/src/styles/style.css`) | Implicite : « son dashboard existant » (p. 1) | à faire |
+| C3 | Accès réservé aux utilisateurs connectés, côté API comme côté interface | « son dashboard existant » (p. 1) : le dashboard n'est accessible qu'après connexion | fait : API en 401 sans session (curl) ; côté front, retour à la connexion sur un 401 |
+| C4 | Formulaire de modification simple à utiliser | « Le formulaire de modification sera simple à utiliser » (p. 4) | fait : un seul formulaire pour l'ajout et la modification, pré-rempli, validé à l'usage |
+| C5 | Suppression en peu d'actions | « en quelques clics » (p. 5) | fait : deux clics (« Supprimer » puis « Confirmer ») dans la ligne |
+| C6 | Rester dans la stack existante et suivre son organisation (routes / controllers / middleware, `context` / `pages` / `components`) | Implicite : « ajout de fonctionnalité » (p. 1, 7, 8) | fait : `routes` / `controllers` / `middleware` / `utils` côté API, `api` / `components` côté front |
+| C7 | Suivre le design existant (`frontend/src/styles/style.css`) | Implicite : « son dashboard existant » (p. 1) | fait : variables et classes de `style.css` réutilisées, aspect validé dans le navigateur |
 
 ## Livrables
 
@@ -94,8 +94,18 @@ ce sont les deux autres livrables.
 - `frontend/src/context/AuthContext.jsx` : URL `/api` relatives, qui reposent sur le proxy Vite ou nginx. Si le front
   et l'API sont déployés séparément, il faudra une réécriture ou une URL d'API configurable.
 
+- `docker-compose.yml` : le backend tourne en `NODE_ENV=production` (cookie `secure: true`, `sameSite: 'none'`) alors que
+  la pile locale est servie en HTTP. `express-session` n'envoie alors aucun cookie : la connexion ne tient pas sur
+  `http://localhost:8082` (constaté le 2026-12-01 : login 200 sans `Set-Cookie`, puis `/api/me` non authentifié).
+
 ### À signaler à l'oral uniquement
 
+- `database.sql` exécuté par l'image Docker MySQL : le client d'initialisation lit le script en `latin1`, les accents
+  des données de démo étaient encodés deux fois (« Série » → « SÃ©rie »). Corrigé par `SET NAMES utf8mb4;` en tête du
+  script.
+- MySQL 8 (`caching_sha2_password`) + `mysql2` récent : après chaque redémarrage de la base, la première connexion
+  sans TLS échouait (`PUBLIC_KEY_RETRIEVAL_NOT_ALLOWED`, login en 500). Corrigé en local seulement, par la variable
+  `DB_ALLOW_PUBLIC_KEY_RETRIEVAL` (désactivée par défaut, donc en production).
 - `.gitignore` : `.env` n'était pas ignoré dans le projet reçu. Corrigé dans le commit initial `db68b03`, avant le
   premier push, pour ne pas faire fuiter `backend/.env`.
 - `docker-compose.yml` : mots de passe MySQL (root et utilisateur) et `SESSION_SECRET` écrits en dur, versionnés.
