@@ -1,230 +1,144 @@
 # Présentation — gestion des véhicules
 
-Texte des slides (brouillon versionné, à reporter dans le support). 18 slides, 20 minutes, puis 10 minutes de
-questions. Contenu exigé par le sujet (p. 8) : la fonctionnalité expliquée en détail (slides 2 à 11), les tests
-(slide 12), le déploiement (slides 13 et 14), le diagramme de la base (slide 9).
+Texte des slides, identique au support Canva « BB3-01 — Garage Automobile, gestion des véhicules » (exports :
+`presentation/BB3-01-presentation.pptx` et `.pdf`). 15 slides, 20 minutes, puis 10 minutes de questions. Contenu exigé
+par le sujet (p. 8) : la fonctionnalité expliquée en détail (slides 2 à 9), les tests (slide 11), le déploiement
+(slides 4 et 12), le diagramme de la base (slide 8). Les notes d'orateur complètes sont dans le support.
 
 ---
 
-## 1. Garage Automobile — gestion des véhicules
+## 1. Garage Automobile — Gestion des véhicules (0:30)
 
-- Ajout d'une fonctionnalité au dashboard d'un garage
-- Site en ligne : garage-lipm.onrender.com
-- Code source : github.com/GautierDeMo/bc3bb1-js
-
-Notes (0:30) : se présenter, annoncer le plan : la demande, la démo, le fonctionnement, la base, la sécurité, les
-tests, le déploiement, le bilan.
+Examen blanc — Bloc 3 · boutons « Voir le site » (garage-lipm.onrender.com) et « Ouvrir le dépôt » (bc3bb1-js)
 
 ---
 
-## 2. La demande du garage
+## 2. La demande du garage (1:30)
 
-- Lister tous les véhicules : plaque, marque, modèle, année, client
+Gérer les véhicules depuis le dashboard existant.
+
+- Lister : plaque, marque, modèle, année, client
 - Ajouter un véhicule avec un formulaire
-- Modifier un véhicule : plaque, informations, lien vers un client
-- Supprimer un véhicule, avec une confirmation
-- Livrables : site déployé, code sur GitHub, présentation
-
-Notes (1:00) : reprendre les mots du sujet. Le sujet a été transformé en 17 exigences fonctionnelles et 7 contraintes,
-chacune citée et suivie jusqu'à sa preuve (`docs/exigences.md`).
+- Modifier, lier ou retirer un client
+- Supprimer, avec une confirmation
+- Plaque ajoutée au schéma imposé, table clients minimale
 
 ---
 
-## 3. Périmètre et choix d'interprétation
+## 3. Démo (1:30)
 
-- Projet existant : React, Express, MySQL, connexion par session
-- Plaque d'immatriculation ajoutée au schéma imposé (demandée par le texte, absente du tableau)
-- Table `clients` minimale, sans écran de gestion
-- « Détails supplémentaires » = champs facultatifs (année, client)
-- Gestion réservée aux utilisateurs connectés
-
-Notes (1:15) : chaque choix est écrit avec sa raison dans `docs/exigences.md`. La table `clients` est imposée par la
-clé étrangère du schéma ; son CRUD reste une amélioration.
+[IMAGE : liste et formulaire d'ajout] [IMAGE : modification d'un véhicule]
 
 ---
 
-## 4. Démo — la liste des véhicules
+## 4. Architecture (1:30)
 
-[IMAGE : dashboard, section « Gestion des véhicules », liste des 10 véhicules]
+[IMAGE : schéma « Ce qui tourne où » de `docs/deploiement.md`]
 
-- Intégrée au dashboard existant, sous la carte d'accueil
-- Les plus récents en premier
-- « Aucun client » ou « — » quand un champ facultatif est vide
-
-Notes (1:00) : montrer un véhicule sans client et un sans année. Même design que l'existant (variables CSS reprises).
+- Un seul domaine : le front réécrit /api vers l'API Express
+- Chaque requête : routes → middlewares → contrôleur → base
 
 ---
 
-## 5. Démo — ajout et modification
+## 5. Démo — Suppression confirmée (1:00)
 
-[IMAGE : formulaire en mode modification, menu des clients ouvert]
-[IMAGE : message d'erreur « Un véhicule avec cette immatriculation existe déjà »]
-
-- Un seul formulaire pour l'ajout et la modification
-- Lier ou retirer un client avec un menu déroulant
-- Erreurs de l'API affichées dans le formulaire
-
-Notes (1:30) : la plaque est mise en majuscules par l'API. Un doublon est refusé, même en minuscules (collation de la
-base insensible à la casse).
-
----
-
-## 6. Démo — suppression confirmée
-
-[IMAGE : ligne en confirmation « Supprimer ? Confirmer / Annuler »]
+[IMAGE : ligne « Supprimer ? Confirmer / Annuler »]
 
 - Confirmation dans la ligne : deux clics
-- Le focus va sur « Annuler » : un Entrée par réflexe ne supprime rien
-
-Notes (0:45) : répond à « une confirmation sera demandée pour éviter les suppressions accidentelles ».
+- Focus sur « Annuler » : un Entrée par réflexe ne supprime rien
 
 ---
 
-## 7. Comment ça marche
+## 6. Validation et erreurs (1:00)
 
-- Front React : une section `VehicleManager`, un formulaire, une liste
-- Appels regroupés dans un module `api`
-- API Express : routes → middlewares (connexion, JSON, validation) → contrôleur
-- Base : requêtes paramétrées, jointure véhicules / clients
+Erreurs de l'API affichées dans le formulaire : 400 données invalides, 409 plaque déjà prise
 
-Notes (1:15) : la liste est mise à jour avec le véhicule renvoyé par l'API, sans tout recharger. Une session expirée
-(401) ramène à la page de connexion.
+[IMAGE : erreur « Un véhicule avec cette immatriculation existe déjà »]
 
 ---
 
-## 8. Les routes de l'API
+## 7. Composants de la fonctionnalité (1:45)
 
-| Route | Rôle | Réponses |
-| --- | --- | --- |
-| `GET /api/vehicles` | Liste avec le client | 200, 401 |
-| `POST /api/vehicles` | Ajout | 201, 400, 409 |
-| `PUT /api/vehicles/:id` | Modification | 200, 400, 404, 409 |
-| `DELETE /api/vehicles/:id` | Suppression | 200, 404 |
-| `GET /api/clients` | Clients du formulaire | 200, 401 |
+- Créés — Front : VehicleManager, VehicleForm, VehicleTable, module api · Back : routes vehicles et clients,
+  middlewares requireJson et validateVehicle, utils
+- Réutilisés — requireAuth (session), mysql2, styles du dashboard · aucune nouvelle dépendance
 
-Notes (1:15) : 401 = pas connecté ; 409 = conflit (plaque déjà prise) ; 400 = données invalides, toutes les erreurs
-renvoyées d'un coup.
+Notes : les 5 routes (`GET`, `POST`, `PUT`, `DELETE` sur `/api/vehicles`, `GET /api/clients`).
 
 ---
 
-## 9. Schéma de la base de données
+## 8. Schéma de la base de données (1:45)
 
-[IMAGE : ERD rendu par GitHub depuis `docs/schema-bdd.md`]
+[IMAGE : ERD de `docs/schema-bdd.md`]
 
-- Diagramme entité-association, notation crow's foot
-- Un client possède zéro ou plusieurs véhicules
-- Un véhicule appartient à zéro ou un client
-
-Notes (1:30) : c'est un ERD, pas de l'UML. Les tables ajoutées sont en violet. MySQL 8 en local, MariaDB 11.8 en
-production.
+- vehicules : plaque unique, marque, modèle, année, client
+- clients : nom, prénom (table minimale)
+- CHECK sur l'année, ON DELETE SET NULL
+- MySQL 8 en local, MariaDB 11.8 en production
 
 ---
 
-## 10. Intégrité des données
+## 9. Sécurité — Ce qui est en place (2:00)
 
-- Plaque unique (`UNIQUE`)
-- Année contrôlée en base (`CHECK`) et dans l'API
-- Client supprimé : ses véhicules restent, sans client (`ON DELETE SET NULL`)
-- Dates de création et de modification tenues par la base
-
-Notes (1:00) : la borne haute de l'année est dans l'API, car une contrainte `CHECK` ne peut pas utiliser la date du
-jour. InnoDB applique les clés étrangères.
-
----
-
-## 11. Sécurité
-
-- Toutes les routes réservées aux utilisateurs connectés
+- Routes réservées aux utilisateurs connectés
 - Données validées, champs inconnus ignorés
-- Requêtes paramétrées contre l'injection SQL
-- Erreurs internes masquées au client
-- Écritures en JSON uniquement, cookie `SameSite=Lax` : contre le CSRF
-- Cookie `Secure` en HTTPS, base jointe en TLS vérifié
+- Requêtes paramétrées → pas d'injection
+- Écritures en JSON + cookie SameSite=Lax → pas de CSRF
+- Cookie Secure en HTTPS, base jointe en TLS
 
-Notes (1:45) : défense en profondeur, la base contrôle aussi. Le JSON obligatoire force le preflight CORS.
-
----
-
-## 12. Procédure de tests
-
-[IMAGE : sortie du script de tests automatisé]
-
-- Script automatisé de l'API (bash + curl) : 46 cas, 46 réussis
-- Accès, liste, ajout, modification, suppression, contraintes en base, injections
-- Checklist manuelle de l'interface, utilisateur connecté et visiteur
-- Le script refuse la production et nettoie ses données
-- Détail : `docs/procedure-tests.md`
-
-Notes (1:45) : tests en boîte noire, comme un client réel : chaque cas renvoie à une exigence (F/C). Les injections SQL
-et XSS sont stockées comme du texte, la table reste intacte. Pas de test 403 : il n'y a ni rôles ni propriétaire.
+[IMAGE : section « Security » du script de tests]
 
 ---
 
-## 13. Déploiement
+## 10. Limites et risques acceptés (1:15)
 
-[IMAGE : schéma « Ce qui tourne où » rendu par GitHub depuis `docs/deploiement.md`]
-
-- Front : Render, site statique
-- API : Render, Web Service (Francfort, près de la base)
-- Base : alwaysdata, MariaDB 11.8
-- Un seul domaine : le front réécrit `/api` vers l'API
-
-Notes (1:30) : un seul domaine évite le cookie tiers bloqué par Safari et supprime le CORS.
-
----
-
-## 14. Déploiement — choix et pièges
-
-- Déploiement manuel : branche, pull request, fusion, puis déploiement
-- `trust proxy` : sans lui, le cookie sécurisé n'est jamais envoyé
-- Render bascule en Docker s'il voit un Dockerfile
-- Accents cassés à l'import Docker, corrigés dans le script SQL
-- Détail : `docs/deploiement.md`
-
-Notes (1:30) : chaque piège a été diagnostiqué avant d'être corrigé. Le build du front est reproductible (mêmes
-empreintes en local et sur Render).
-
----
-
-## 15. Limites et risques acceptés
-
-- API en veille après 15 min sans trafic (offre gratuite)
-- Sessions perdues à la mise en veille
+- API gratuite en veille après 15 min (réveil ~1 min)
+- Sessions en mémoire : perdues à la mise en veille
 - Utilisateur de la base avec tous les droits (offre alwaysdata)
 - Compte de démonstration public
-- Défauts hérités notés, non corrigés hors besoin
-
-Notes (1:00) : ce sont des choix assumés, documentés avec leur origine.
+- Défauts hérités notés, corrigés seulement si le déploiement l'exigeait
 
 ---
 
-## 16. Code source
+## 11. Procédure de tests (2:00)
+
+- Script automatisé (bash + curl) : 46 scénarios, 46 réussis
+- Chaque scénario renvoie à une exigence du sujet
+- Checklist manuelle, visiteur et utilisateur connecté
+
+[IMAGE : sortie du script de tests]
+
+---
+
+## 12. Déploiement (2:00)
+
+Front · Render → API · Render → Base · alwaysdata
+
+Un seul domaine : le front réécrit /api vers l'API — compromis gratuit : l'API se met en veille (réveil ~1 min)
+
+Notes : déploiement manuel (branche, PR, fusion, déploiement) et pièges rencontrés.
+
+---
+
+## 13. Fichiers sources (0:30)
 
 - Dépôt : github.com/GautierDeMo/bc3bb1-js
-- Tout ce qui a été ajouté : github.com/GautierDeMo/bc3bb1-js/compare/db68b03...main
-- Commits découpés par intention
-
-Notes (0:30) : le lien de comparaison part du commit initial, le projet tel que reçu.
+- Tout ce qui a changé depuis le projet initial : github.com/GautierDeMo/bc3bb1-js/compare/db68b03...main
 
 ---
 
-## 17. Bilan et pistes d'amélioration
+## 14. Bilan (1:30)
 
-- Fonctionnalité complète, en ligne, testée
+Réalisé : gestion complète des véhicules, testée et déployée.
+
 - CRUD des clients, pagination de la liste
-- Sessions stockées en base, en-têtes de sécurité, limitation des connexions
+- Sessions stockées en base
+- En-têtes de sécurité, limitation des connexions
 - Tests unitaires et intégration continue
 
-Notes (0:45) : les pistes reprennent les limites et les défauts hérités.
-
 ---
 
-## 18. Merci — questions ?
-
-- garage-lipm.onrender.com
-- github.com/GautierDeMo/bc3bb1-js
-
-Notes (0:15).
+## 15. Merci — Questions ? (0:15)
 
 ---
 

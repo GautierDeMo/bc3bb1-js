@@ -48,19 +48,19 @@ contenu est dans le texte.
 | C4 | Formulaire de modification simple à utiliser | « Le formulaire de modification sera simple à utiliser » (p. 4) | fait : un seul formulaire pour l'ajout et la modification, pré-rempli, validé à l'usage |
 | C5 | Suppression en peu d'actions | « en quelques clics » (p. 5) | fait : deux clics (« Supprimer » puis « Confirmer ») dans la ligne |
 | C6 | Rester dans la stack existante et suivre son organisation (routes / controllers / middleware, `context` / `pages` / `components`) | Implicite : « ajout de fonctionnalité » (p. 1, 7, 8) | fait : `routes` / `controllers` / `middleware` / `utils` côté API, `api` / `components` côté front |
-| C7 | Suivre le design existant (`frontend/src/styles/style.css`) | Implicite : « son dashboard existant » (p. 1) | fait : variables et classes de `style.css` réutilisées, aspect validé dans le navigateur |
+| C7 | Suivre le design existant (`frontend/src/styles/style.css`) | Implicite : « son dashboard existant » (p. 1) | fait : variables et classes de `style.css` réutilisées, aspect validé dans le navigateur ; ⚠️ champs du formulaire qui débordent de leur colonne (CSS à corriger) |
 
 ## Livrables
 
 | # | Livrable | Skill | Où | Statut |
 | --- | --- | --- | --- | --- |
 | L1 | Site déployé | `exam-deployment` | Render + alwaysdata | fait : front https://garage-lipm.onrender.com, API https://garage-api-u3ah.onrender.com, base alwaysdata ; connexion et liste vérifiées en ligne |
-| L2 | Code source du projet sur GitHub | — | `git@github.com:GautierDeMo/bc3bb1-js.git` | en cours |
-| L3 | Présentation | `exam-presentation` | | à faire |
-| L4 | Explication détaillée de la fonctionnalité de gestion des véhicules (dans la présentation) | `exam-presentation` (+ `exam-modelling` en appui, voir choix) | | à faire |
-| L5 | Tests (dans la présentation) | `exam-test-procedure` | `backend/tests/vehicles.api.test.sh`, `docs/procedure-tests.md` | fait : 46/46 tests API réussis en local le 2026-12-01 (base revenue à 10 véhicules) + checklist manuelle ; reste à intégrer la capture à la présentation (L3) |
-| L6 | Déploiement expliqué (dans la présentation) | `exam-deployment` | `docs/deploiement.md` | fait : `docs/deploiement.md` et section « Version en ligne » du `README.md` ; reste à l'intégrer à la présentation (L3) |
-| L7 | Diagramme de la base de données, format au choix (dans la présentation) | `exam-db-schema` | `docs/schema-bdd.md` | fait : diagramme conforme au SQL réel (comparé colonne par colonne) ; reste à l'intégrer à la présentation (L3) |
+| L2 | Code source du projet sur GitHub | — | `https://github.com/GautierDeMo/bc3bb1-js` (public) | fait : dépôt public, `main` à jour |
+| L3 | Présentation | `exam-presentation` | Canva « BB3-01 — Garage Automobile, gestion des véhicules », `presentation/BB3-01-presentation.pptx` et `.pdf` | fait : 15 slides, 20 min, notes d'orateur, liens vérifiés dans le PPTX |
+| L4 | Explication détaillée de la fonctionnalité de gestion des véhicules (dans la présentation) | `exam-presentation` (+ `exam-modelling` en appui, voir choix) | | fait : slides 2 à 9 de la présentation |
+| L5 | Tests (dans la présentation) | `exam-test-procedure` | `backend/tests/vehicles.api.test.sh`, `docs/procedure-tests.md` | fait : 46/46 tests API réussis en local le 2026-12-01 (base revenue à 10 véhicules) + checklist manuelle ; intégré à la présentation |
+| L6 | Déploiement expliqué (dans la présentation) | `exam-deployment` | `docs/deploiement.md` | fait : `docs/deploiement.md` et section « Version en ligne » du `README.md` ; intégré à la présentation |
+| L7 | Diagramme de la base de données, format au choix (dans la présentation) | `exam-db-schema` | `docs/schema-bdd.md` | fait : diagramme conforme au SQL réel (comparé colonne par colonne) ; intégré à la présentation |
 
 La présentation doit contenir : l'explication détaillée de la nouvelle fonctionnalité, les tests, le déploiement et un
 diagramme de la base de données (p. 8). On y ajoute le lien vers le site déployé et le lien vers le dépôt GitHub, puisque
