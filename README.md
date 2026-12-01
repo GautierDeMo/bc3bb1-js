@@ -53,3 +53,4 @@ rejouer : `docker compose down -v` (efface la base locale), puis relancer.
 - [Exigences du sujet et suivi](docs/exigences.md)
 - [Schéma de la base de données](docs/schema-bdd.md)
 - [Déploiement](docs/deploiement.md)
+- [Procédure de tests](docs/procedure-tests.md) (prérequis : bash, curl, node, docker)

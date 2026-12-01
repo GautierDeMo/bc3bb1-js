@@ -58,7 +58,7 @@ contenu est dans le texte.
 | L2 | Code source du projet sur GitHub | — | `git@github.com:GautierDeMo/bc3bb1-js.git` | en cours |
 | L3 | Présentation | `exam-presentation` | | à faire |
 | L4 | Explication détaillée de la fonctionnalité de gestion des véhicules (dans la présentation) | `exam-presentation` (+ `exam-modelling` en appui, voir choix) | | à faire |
-| L5 | Tests (dans la présentation) | `exam-test-procedure` | | à faire |
+| L5 | Tests (dans la présentation) | `exam-test-procedure` | `backend/tests/vehicles.api.test.sh`, `docs/procedure-tests.md` | fait : 46/46 tests API réussis en local le 2026-12-01 (base revenue à 10 véhicules) + checklist manuelle ; reste à intégrer la capture à la présentation (L3) |
 | L6 | Déploiement expliqué (dans la présentation) | `exam-deployment` | `docs/deploiement.md` | fait : `docs/deploiement.md` et section « Version en ligne » du `README.md` ; reste à l'intégrer à la présentation (L3) |
 | L7 | Diagramme de la base de données, format au choix (dans la présentation) | `exam-db-schema` | `docs/schema-bdd.md` | fait : diagramme conforme au SQL réel (comparé colonne par colonne) ; reste à l'intégrer à la présentation (L3) |
 
