@@ -41,6 +41,7 @@ services:
       - DB_NAME=garage_site_js
       - DB_USER=garage_user
       - DB_PASSWORD=secure_password
+      - DB_ALLOW_PUBLIC_KEY_RETRIEVAL=true
       - SESSION_SECRET=docker_garage_secure_session_token_2026
       - CLIENT_URL=http://localhost:8082
       - NODE_ENV=production
