@@ -3,6 +3,8 @@ const express = require('express');
 const session = require('express-session');
 const cors = require('cors');
 const authRoutes = require('./routes/authRoutes');
+const vehicleRoutes = require('./routes/vehicleRoutes');
+const clientRoutes = require('./routes/clientRoutes');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -46,6 +48,10 @@ app.get('/api/health', (req, res) => {
 
 // Montage des routes d'authentification
 app.use('/api', authRoutes);
+
+// Montage des routes de gestion des véhicules et des clients
+app.use('/api/vehicles', vehicleRoutes);
+app.use('/api/clients', clientRoutes);
 
 // Gestion des routes inexistantes (404)
 app.use((req, res) => {
