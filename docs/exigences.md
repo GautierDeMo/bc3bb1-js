@@ -54,12 +54,12 @@ contenu est dans le texte.
 
 | # | Livrable | Skill | Où | Statut |
 | --- | --- | --- | --- | --- |
-| L1 | Site déployé | `exam-deployment` | | en cours : base en ligne sur alwaysdata (MariaDB 11.8.9, import et connexion TLS vérifiés) ; API et front à faire |
+| L1 | Site déployé | `exam-deployment` | Render + alwaysdata | fait : front https://garage-lipm.onrender.com, API https://garage-api-u3ah.onrender.com, base alwaysdata ; connexion et liste vérifiées en ligne |
 | L2 | Code source du projet sur GitHub | — | `git@github.com:GautierDeMo/bc3bb1-js.git` | en cours |
 | L3 | Présentation | `exam-presentation` | | à faire |
 | L4 | Explication détaillée de la fonctionnalité de gestion des véhicules (dans la présentation) | `exam-presentation` (+ `exam-modelling` en appui, voir choix) | | à faire |
 | L5 | Tests (dans la présentation) | `exam-test-procedure` | | à faire |
-| L6 | Déploiement expliqué (dans la présentation) | `exam-deployment` | | à faire |
+| L6 | Déploiement expliqué (dans la présentation) | `exam-deployment` | `docs/deploiement.md` | fait : `docs/deploiement.md` et section « Version en ligne » du `README.md` ; reste à l'intégrer à la présentation (L3) |
 | L7 | Diagramme de la base de données, format au choix (dans la présentation) | `exam-db-schema` | `docs/schema-bdd.md` | fait : diagramme conforme au SQL réel (comparé colonne par colonne) ; reste à l'intégrer à la présentation (L3) |
 
 La présentation doit contenir : l'explication détaillée de la nouvelle fonctionnalité, les tests, le déploiement et un
