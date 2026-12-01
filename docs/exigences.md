@@ -7,7 +7,7 @@ contenu est dans le texte.
 
 - Projet existant : « Garage Automobile », React 18 (Vite) + Node.js / Express 4 + MySQL 8 (`mysql2`), sessions
   `express-session` + `bcryptjs`, Docker Compose.
-- Lancement local : `npm run docker:up` (front `http://localhost:8082`, API `:5000`, MySQL `:3307`), ou
+- Lancement local : `npm run docker:up` (front `http://localhost:8082`, API `:5001`, MySQL `:3307`), ou
   `npm run install:all` puis `npm run dev:backend` et `npm run dev:frontend` (front `:5173`, proxy `/api`).
 - Existant fonctionnel : connexion / déconnexion / `GET /api/me`, page d'accueil après connexion (le « dashboard »).
   Table `users` uniquement. Pas de routeur côté front : `App.jsx` affiche `Home` ou `Login`.
