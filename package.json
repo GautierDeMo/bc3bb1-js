@@ -1,0 +1,26 @@
+{
+  "name": "bc3bb1-javascript",
+  "version": "1.0.0",
+  "description": "Application Garage Automobile en JavaScript (React + Node.js/Express + MySQL)",
+  "private": true,
+  "scripts": {
+    "install:backend": "npm --prefix backend install",
+    "install:frontend": "npm --prefix frontend install",
+    "install:all": "npm run install:backend && npm run install:frontend",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build:frontend": "npm --prefix frontend run build",
+    "docker:up": "docker compose up --build",
+    "docker:down": "docker compose down"
+  },
+  "keywords": [
+    "react",
+    "nodejs",
+    "express",
+    "mysql",
+    "authentication",
+    "bc3bb1"
+  ],
+  "author": "",
+  "license": "ISC"
+}
