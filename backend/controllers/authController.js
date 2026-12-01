@@ -1,5 +1,6 @@
 const bcrypt = require('bcryptjs');
 const db = require('../config/db');
+const { sendServerError } = require('../utils/httpResponses');
 
 /**
  * Connexion (Équivalent du traitement POST dans login.php)
@@ -61,11 +62,7 @@ async function login(req, res) {
       user: sessionUserData
     });
   } catch (error) {
-    console.error('[AuthController.login] Erreur :', error);
-    return res.status(500).json({
-      success: false,
-      message: 'Une erreur interne est survenue.'
-    });
+    return sendServerError(res, 'AuthController.login', error);
   }
 }
 
