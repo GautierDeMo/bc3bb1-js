@@ -54,7 +54,7 @@ contenu est dans le texte.
 
 | # | Livrable | Skill | Où | Statut |
 | --- | --- | --- | --- | --- |
-| L1 | Site déployé | `exam-deployment` | | à faire |
+| L1 | Site déployé | `exam-deployment` | | en cours : base en ligne sur alwaysdata (MariaDB 11.8.9, import et connexion TLS vérifiés) ; API et front à faire |
 | L2 | Code source du projet sur GitHub | — | `git@github.com:GautierDeMo/bc3bb1-js.git` | en cours |
 | L3 | Présentation | `exam-presentation` | | à faire |
 | L4 | Explication détaillée de la fonctionnalité de gestion des véhicules (dans la présentation) | `exam-presentation` (+ `exam-modelling` en appui, voir choix) | | à faire |
@@ -87,16 +87,29 @@ ce sont les deux autres livrables.
 
 À noter pour l'oral. Ils ne sont pas corrigés, sauf consigne contraire ou besoin direct d'un livrable.
 
-### À traiter pendant le déploiement (bloquants pour L1, via `exam-deployment`)
+### Traités pendant le déploiement (branche `deploy`)
 
 - `backend/server.js` : pas de `app.set('trust proxy', 1)`. Derrière le proxy HTTPS d'un hébergeur, le cookie
-  `secure` ne sera pas envoyé, donc la connexion échouera en production.
-- `frontend/src/context/AuthContext.jsx` : URL `/api` relatives, qui reposent sur le proxy Vite ou nginx. Si le front
-  et l'API sont déployés séparément, il faudra une réécriture ou une URL d'API configurable.
+  `secure` n'était jamais envoyé. **Corrigé** : `trust proxy` en production (vérifié en simulant le proxy :
+  `Set-Cookie … Secure; SameSite=Lax`).
+- `frontend/src/context/AuthContext.jsx` : URL `/api` relatives. **Traité sans changer le code** : le site statique
+  Render réécrit `/api/*` vers l'API, front et API partagent un seul domaine (comme nginx en local).
+- `backend/server.js` : cookie `sameSite: 'none'` en production. **Corrigé** : `sameSite: 'lax'` partout, possible
+  grâce au domaine unique ; les envois cross-site ne portent plus le cookie.
+- `docker-compose.yml` : backend en `NODE_ENV=production` alors que la pile locale est servie en HTTP (login 200 sans
+  `Set-Cookie`, constaté le 2026-12-01). **Corrigé** : `NODE_ENV=development` dans le compose.
 
-- `docker-compose.yml` : le backend tourne en `NODE_ENV=production` (cookie `secure: true`, `sameSite: 'none'`) alors que
-  la pile locale est servie en HTTP. `express-session` n'envoie alors aucun cookie : la connexion ne tient pas sur
-  `http://localhost:8082` (constaté le 2026-12-01 : login 200 sans `Set-Cookie`, puis `/api/me` non authentifié).
+### Risques acceptés pour la mise en ligne
+
+- Compte `admin` / `admin123` conservé en production et affiché sur la page de connexion : pratique pour la démo,
+  mais n'importe qui peut modifier les données du site public. Données restaurables en réimportant le script.
+- Utilisateur MySQL de l'API (`heimr_garage_user`) avec tous les droits sur la base (`ALL PRIVILEGES … WITH GRANT
+  OPTION`) : alwaysdata ne propose que « full access », « read-only » ou « no access ». Si son mot de passe fuitait,
+  on pourrait aussi supprimer les tables.
+- Accès distant à MariaDB ouvert à toutes les IP : l'API Render (offre gratuite) n'a pas d'IP fixe. Protégé par un mot
+  de passe long et aléatoire ; connexion chiffrée en TLS avec certificat vérifié (`DB_SSL=true`).
+- Sessions en mémoire (`MemoryStore`) : perdues à chaque mise en veille (environ 15 min sans trafic, offre gratuite
+  Render) ou redéploiement de l'API ; il faut alors se reconnecter.
 
 ### À signaler à l'oral uniquement
 
@@ -119,8 +132,9 @@ ce sont les deux autres livrables.
 - `backend/controllers/authController.js` (logout) : efface le cookie `connect.sid` alors que le cookie s'appelle
   `garage_auto_session`. Le cookie reste dans le navigateur après la déconnexion (la session côté serveur est bien
   détruite).
-- `backend/server.js` : cookie `sameSite: 'none'` en production sans protection CSRF, et pas d'en-têtes de sécurité
-  (pas de `helmet`).
+- `backend/server.js` : pas d'en-têtes de sécurité (pas de `helmet`).
+- `backend/Dockerfile`, `frontend/Dockerfile` : image `node:20`, dont le support a pris fin en avril 2026. Render est
+  configuré en Node 24, la version des tests locaux.
 - `backend/server.js` : sessions stockées en mémoire (`MemoryStore`, store par défaut). Elles sont perdues à chaque
   redémarrage et ce store n'est pas prévu pour la production.
 - `frontend/src/pages/Home.jsx` : e-mail de repli `admin@example.com` écrit en dur dans l'affichage.

@@ -54,5 +54,5 @@ Un client possède zéro, un ou plusieurs véhicules. Un véhicule appartient à
 
 ## Moteurs
 
-MySQL 8.0 en local (Docker), moteur de production à confirmer au déploiement. Stockage InnoDB, `utf8mb4` /
+MySQL 8.0 en local (Docker), MariaDB 11.8 en production (alwaysdata). Stockage InnoDB, `utf8mb4` /
 `utf8mb4_unicode_ci`, comme la table `users`.

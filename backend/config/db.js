@@ -14,6 +14,8 @@ const dbConfig = {
   // MySQL 8 (caching_sha2_password) : autorise la récupération de la clé publique du serveur sans TLS.
   // À n'activer qu'en local (machine ou réseau Docker), jamais quand la base est jointe par Internet.
   allowPublicKeyRetrieval: process.env.DB_ALLOW_PUBLIC_KEY_RETRIEVAL === 'true',
+  // Base jointe par Internet (production) : connexion chiffrée, certificat du serveur vérifié
+  ssl: process.env.DB_SSL === 'true' ? { rejectUnauthorized: true } : undefined,
 };
 
 // Création du pool de connexions (analogue à PDO avec options par défaut)

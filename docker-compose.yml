@@ -44,7 +44,8 @@ services:
       - DB_ALLOW_PUBLIC_KEY_RETRIEVAL=true
       - SESSION_SECRET=docker_garage_secure_session_token_2026
       - CLIENT_URL=http://localhost:8082
-      - NODE_ENV=production
+      # Pile locale servie en HTTP : en "production", le cookie de session (secure) ne serait jamais envoyé
+      - NODE_ENV=development
     depends_on:
       db:
         condition: service_healthy

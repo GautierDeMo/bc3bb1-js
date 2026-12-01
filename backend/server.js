@@ -23,6 +23,12 @@ app.use(cors({
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+// En production, l'API est derrière le proxy HTTPS de l'hébergeur : on fait confiance au premier proxy
+// pour que req.secure reflète le HTTPS d'origine (sinon le cookie "secure" n'est jamais envoyé)
+if (isProduction) {
+  app.set('trust proxy', 1);
+}
+
 // Configuration de la session (équivalent de session_start() en PHP)
 app.use(session({
   name: 'garage_auto_session',
@@ -32,7 +38,8 @@ app.use(session({
   cookie: {
     secure: isProduction, // true si HTTPS en production
     httpOnly: true,       // Protection contre les failles XSS
-    sameSite: isProduction ? 'none' : 'lax',
+    // Front et API servis sous le même domaine (proxy /api) : un cookie "lax" suffit et bloque les envois cross-site
+    sameSite: 'lax',
     maxAge: 1000 * 60 * 60 * 24 // 24 heures
   }
 }));
